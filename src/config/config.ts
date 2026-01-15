@@ -1,6 +1,6 @@
 import path from "path";
 import { fileURLToPath } from "url";
-import dotenv, { DotenvConfigOptions } from "dotenv";
+import dotenv, { type DotenvConfigOptions } from "dotenv";
 
 const environment = process.env.NODE_ENV || "development";
 
@@ -16,11 +16,7 @@ const __dirname = path.dirname(__filename);
 
 const envPath = path.join(__dirname, "../../env", envFile);
 
-const configOptions: DotenvConfigOptions = {
-  path: envPath,
-};
-
-dotenv.config(configOptions);
+dotenv.config({ path: envPath, debug: false });
 
 const config = {
   NODE_ENV: environment,
