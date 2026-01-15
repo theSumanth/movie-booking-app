@@ -1,6 +1,7 @@
 import Movie from "../models/movie.model.js";
-import type { MovieDto, CreateMovieDto } from "../types/movie.types.js";
 import { NotFoundError } from "../errors/app-error.js";
+import type { MovieDto } from "../types/movie.types.js";
+import type { CreateMovieInput } from "../schemas/movie.schema.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function toDto(doc: any): MovieDto {
@@ -24,7 +25,7 @@ async function getMovieById(id: string): Promise<MovieDto> {
   return toDto(movie);
 }
 
-async function createMovie(input: CreateMovieDto): Promise<MovieDto> {
+async function createMovie(input: CreateMovieInput): Promise<MovieDto> {
   const created = await Movie.create(input);
   return toDto(created);
 }

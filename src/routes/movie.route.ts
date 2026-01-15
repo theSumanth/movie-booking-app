@@ -1,12 +1,29 @@
 import { Router } from "express";
 import movieController from "../controllers/movie.controller.js";
+import { validate } from "../middlewares/validate.js";
+import {
+  createMovieSchema,
+  movieIdParamSchema,
+} from "../schemas/movie.schema.js";
 
 const movieRouter = Router();
 
-movieRouter.post("/api/v1/movies", movieController.createMovie);
+movieRouter.post(
+  "/api/v1/movies",
+  validate(createMovieSchema, "body"),
+  movieController.createMovie
+);
 
-movieRouter.delete("/api/v1/movies/:id", movieController.deleteMovie);
+movieRouter.delete(
+  "/api/v1/movies/:id",
+  validate(movieIdParamSchema, "params"),
+  movieController.deleteMovie
+);
 
-movieRouter.get("/api/v1/movies/:id", movieController.getMovie);
+movieRouter.get(
+  "/api/v1/movies/:id",
+  validate(movieIdParamSchema, "params"),
+  movieController.getMovie
+);
 
 export default movieRouter;

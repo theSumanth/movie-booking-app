@@ -1,46 +1,34 @@
-import type { Request, Response } from "express";
-
+import type { RequestHandler } from "express";
 import { logger } from "../config/logger.js";
-import movieService from "../services/movie.service.js";
-import type { CreateMovieDto } from "../types/movie.types.js";
 import { success } from "../utils/response.js";
+import movieService from "../services/movie.service.js";
+import type {
+  CreateMovieInput,
+  MovieIdParams,
+} from "../schemas/movie.schema.js";
 
-async function createMovie(
-  req: Request<null, null, CreateMovieDto>,
-  res: Response
-) {
-  const dto = req.body;
-  const movie = await movieService.createMovie(dto);
+export const createMovie: RequestHandler<
+  Record<string, never>,
+  unknown,
+  CreateMovieInput
+> = async (req, res) => {
+  const movie = await movieService.createMovie(req.body);
   logger.info("successfully created the movie.");
   return success(res, 201, movie, "successfully created the movie.");
-}
+};
 
-async function deleteMovie(req: Request<{ id: string }>, res: Response) {
-  const { id } = req.params;
-  const response = await movieService.deleteMovieById(id);
-  logger.info(`successfully deleted the movie. id: ${id}`);
-  return success(
-    res,
-    200,
-    response,
-    `successfully deleted the movie. id: ${id}`
-  );
-}
+export const getMovie: RequestHandler<MovieIdParams> = async (req, res) => {
+  const movie = await movieService.getMovieById(req.params.id);
+  return success(res, 200, movie);
+};
 
-async function getMovie(req: Request<{ id: string }>, res: Response) {
-  const { id } = req.params;
-  const movie = await movieService.getMovieById(id);
-  logger.info(`successfully retreived the movie. id: ${id}`);
-  return success(
-    res,
-    200,
-    movie,
-    `successfully retreived the movie. id: ${id}`
-  );
-}
+export const deleteMovie: RequestHandler<MovieIdParams> = async (req, res) => {
+  const result = await movieService.deleteMovieById(req.params.id);
+  return success(res, 200, result, "successfully deleted the movie.");
+};
 
 export default {
-  getMovie,
   createMovie,
+  getMovie,
   deleteMovie,
 };
