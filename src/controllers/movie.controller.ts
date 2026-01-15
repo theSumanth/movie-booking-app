@@ -1,100 +1,46 @@
 import type { Request, Response } from "express";
 
 import { logger } from "../config/logger.js";
-import Movie from "../models/movie.model.js";
-import type { CreateMovieReqBody } from "../types/movie.type.js";
+import movieService from "../services/movie.service.js";
+import type { CreateMovieDto } from "../types/movie.types.js";
+import { success } from "../utils/response.js";
 
-export const createMovie = async (
-  req: Request<null, null, CreateMovieReqBody>,
+async function createMovie(
+  req: Request<null, null, CreateMovieDto>,
   res: Response
-) => {
-  try {
-    const {
-      name,
-      description,
-      casts,
-      director,
-      language,
-      releaseDate,
-      trailerUrl,
-    } = req.body;
+) {
+  const dto = req.body;
+  const movie = await movieService.createMovie(dto);
+  logger.info("successfully created the movie.");
+  return success(res, 201, movie, "successfully created the movie.");
+}
 
-    await Movie.create({
-      name,
-      description,
-      casts,
-      director,
-      language,
-      releaseDate,
-      trailerUrl,
-    });
+async function deleteMovie(req: Request<{ id: string }>, res: Response) {
+  const { id } = req.params;
+  const response = await movieService.deleteMovieById(id);
+  logger.info(`successfully deleted the movie. id: ${id}`);
+  return success(
+    res,
+    200,
+    response,
+    `successfully deleted the movie. id: ${id}`
+  );
+}
 
-    logger.info("successfully created the movie.");
-    return res.status(201).json({
-      success: true,
-      error: {},
-      message: "successfully created the movie.",
-      data: {},
-    });
-  } catch (error) {
-    logger.error({ error }, "creation of movie failed.");
-    return res.status(500).json({
-      success: false,
-      error: error,
-      message: "dreation of movie failed.",
-      data: {},
-    });
-  }
-};
+async function getMovie(req: Request<{ id: string }>, res: Response) {
+  const { id } = req.params;
+  const movie = await movieService.getMovieById(id);
+  logger.info(`successfully retreived the movie. id: ${id}`);
+  return success(
+    res,
+    200,
+    movie,
+    `successfully retreived the movie. id: ${id}`
+  );
+}
 
-export const deleteMovie = async (
-  req: Request<{ id: string }>,
-  res: Response
-) => {
-  try {
-    const response = await Movie.deleteOne({ _id: req.params.id });
-    return res.status(200).json({
-      success: true,
-      error: {},
-      message: "successfully deleted the movie.",
-      data: response,
-    });
-  } catch (error) {
-    logger.error({ error }, "deletion of movie failed.");
-    return res.status(500).json({
-      success: false,
-      error: error,
-      message: "deletion of movie failed.",
-      data: {},
-    });
-  }
-};
-
-export const getMovie = async (req: Request<{ id: string }>, res: Response) => {
-  try {
-    const movie = await Movie.findById({ _id: req.params.id });
-
-    if (movie) {
-      return res.status(200).json({
-        success: true,
-        error: {},
-        message: "successfully fetched the movie.",
-        data: movie,
-      });
-    }
-    return res.status(404).json({
-      success: false,
-      error: {},
-      message: "couldn't find the movie",
-      data: {},
-    });
-  } catch (error) {
-    logger.error({ error }, "fetching of movie failed.");
-    return res.status(500).json({
-      success: false,
-      error: error,
-      message: "fetching of movie failed.",
-      data: {},
-    });
-  }
+export default {
+  getMovie,
+  createMovie,
+  deleteMovie,
 };

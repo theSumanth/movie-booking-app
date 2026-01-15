@@ -4,7 +4,8 @@ import bodyParser from "body-parser";
 
 import config from "./config/config.js";
 import { logger } from "./config/logger.js";
-import movieRoutes from "./routes/movie.route.js";
+import movieRouter from "./routes/movie.route.js";
+import { errorHandler } from "./middlewares/error-handler.js";
 
 const app = express();
 
@@ -17,7 +18,9 @@ app.get("/health", (_req, res, _next) => {
   });
 });
 
-app.use(movieRoutes);
+app.use(movieRouter);
+
+app.use(errorHandler);
 
 app.listen(config.PORT, async () => {
   logger.info({ port: config.PORT, env: config.NODE_ENV }, "server started");
