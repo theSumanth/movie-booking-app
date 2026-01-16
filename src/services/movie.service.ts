@@ -20,14 +20,22 @@ function toDto(doc: any): MovieDto {
 }
 
 async function getMovieById(id: string): Promise<MovieDto> {
-  const movie = await Movie.findById({ _id: id });
-  if (!movie) throw new NotFoundError("Movie not found", { movieId: id });
-  return toDto(movie);
+  const movieDoc = await Movie.findById({ _id: id });
+  if (!movieDoc) throw new NotFoundError("Movie not found", { movieId: id });
+  return toDto(movieDoc);
 }
 
 async function createMovie(input: CreateMovieInput): Promise<MovieDto> {
-  const created = await Movie.create(input);
-  return toDto(created);
+  const createdDoc = await Movie.create(input);
+  return toDto(createdDoc);
+}
+
+async function updateMovieById(
+  id: string,
+  input: CreateMovieInput
+): Promise<MovieDto> {
+  const updatedDoc = await Movie.findByIdAndUpdate(id, input, { new: true });
+  return toDto(updatedDoc);
 }
 
 async function deleteMovieById(id: string): Promise<{ deletedCount: number }> {
@@ -40,5 +48,6 @@ async function deleteMovieById(id: string): Promise<{ deletedCount: number }> {
 export default {
   getMovieById,
   createMovie,
+  updateMovieById,
   deleteMovieById,
 };

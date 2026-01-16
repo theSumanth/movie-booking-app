@@ -26,4 +26,11 @@ movieRouter.get(
   movieController.getMovie
 );
 
+movieRouter.put(
+  "/api/v1/movies/:id",
+  validate(movieIdParamSchema, "params"),
+  validate(createMovieSchema, "body"),
+  movieController.updateMovie
+);
+
 export default movieRouter;

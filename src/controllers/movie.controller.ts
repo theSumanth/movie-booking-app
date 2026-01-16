@@ -17,9 +17,20 @@ export const createMovie: RequestHandler<
   return success(res, 201, movie, "successfully created the movie.");
 };
 
+export const updateMovie: RequestHandler<
+  { id: string },
+  unknown,
+  CreateMovieInput
+> = async (req, res) => {
+  const { id } = req.params;
+  const movie = await movieService.updateMovieById(id, req.body);
+  logger.info("successfully updated the movie.");
+  return success(res, 200, movie, "successfully updated the movie.");
+};
+
 export const getMovie: RequestHandler<MovieIdParams> = async (req, res) => {
   const movie = await movieService.getMovieById(req.params.id);
-  return success(res, 200, movie);
+  return success(res, 200, movie, "successfully retreived the movie");
 };
 
 export const deleteMovie: RequestHandler<MovieIdParams> = async (req, res) => {
@@ -29,6 +40,7 @@ export const deleteMovie: RequestHandler<MovieIdParams> = async (req, res) => {
 
 export default {
   createMovie,
+  updateMovie,
   getMovie,
   deleteMovie,
 };

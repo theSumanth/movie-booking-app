@@ -6,7 +6,7 @@ export const objectIdSchema = z
 
 export const createMovieSchema = z.object({
   name: z.string().min(1, "name is required"),
-  description: z.string().min(1, "description is required"),
+  description: z.string().min(2, "description is required"),
   casts: z.array(z.string()).min(1, "casts is required"),
   director: z.string().min(1, "director is required"),
   language: z.string().min(1, "language is required"),

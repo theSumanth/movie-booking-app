@@ -9,5 +9,3 @@ export interface MovieDto {
   trailerUrl?: string;
   releaseStatus?: string;
 }
-
-export type CreateMovieDto = Omit<MovieDto, "_id">;
