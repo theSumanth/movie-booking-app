@@ -7,8 +7,9 @@ function toDto(doc: any): TheatreDto {
   const obj = doc.toObject ? doc.toObject() : doc;
   return {
     name: obj.name,
-    city: obj.city,
     description: obj.description,
+    city: obj.city,
+    pincode: obj.pincode,
     address: obj.address,
   };
 }

@@ -11,6 +11,10 @@ const theatreSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    pincode: {
+      type: String,
+      required: true,
+    },
     address: String,
   },
   { timestamps: true }
