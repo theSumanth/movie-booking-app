@@ -44,6 +44,11 @@ export const getMovie: RequestHandler<MovieIdParams> = async (req, res) => {
   return success(res, 200, movie, "successfully retreived the movie");
 };
 
+export const getAllMovies: RequestHandler = async (req, res) => {
+  const movie = await movieService.fetchAllMovies();
+  return success(res, 200, movie, "successfully retreived all the movies");
+};
+
 export const deleteMovie: RequestHandler<MovieIdParams> = async (req, res) => {
   const result = await movieService.deleteMovieById(req.params.id);
   return success(res, 200, result, "successfully deleted the movie.");
@@ -54,5 +59,6 @@ export default {
   updateMovie,
   patchMovie,
   getMovie,
+  getAllMovies,
   deleteMovie,
 };

@@ -27,6 +27,8 @@ movieRouter.get(
   movieController.getMovie
 );
 
+movieRouter.get("/api/v1/movies", movieController.getAllMovies);
+
 movieRouter.put(
   "/api/v1/movies/:id",
   validate(movieIdParamSchema, "params"),

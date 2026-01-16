@@ -28,6 +28,11 @@ async function getMovieById(id: string): Promise<MovieDto> {
   return toDto(movieDoc);
 }
 
+async function fetchAllMovies(): Promise<MovieDto[]> {
+  const movieDocs = await Movie.find().lean().exec();
+  return movieDocs.map(toDto);
+}
+
 async function createMovie(input: CreateMovieInput): Promise<MovieDto> {
   const createdDoc = await Movie.create(input);
   return toDto(createdDoc);
@@ -66,6 +71,7 @@ async function deleteMovieById(id: string): Promise<{ deletedCount: number }> {
 export default {
   getMovieById,
   createMovie,
+  fetchAllMovies,
   updateMovieById,
   patchMovieById,
   deleteMovieById,
