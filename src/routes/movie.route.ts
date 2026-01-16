@@ -1,4 +1,5 @@
 import { Router } from "express";
+
 import movieController from "../controllers/movie.controller.js";
 import { validate } from "../middlewares/validate.js";
 import {

@@ -1,6 +1,6 @@
 import Movie from "../models/movie.model.js";
 import { NotFoundError } from "../errors/app-error.js";
-import type { MovieDto } from "../types/movie.types.js";
+import type { MovieDto } from "../types/movie.dto.js";
 import type {
   CreateMovieInput,
   PatchMovieInput,

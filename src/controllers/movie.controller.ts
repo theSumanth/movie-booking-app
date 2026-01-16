@@ -8,7 +8,7 @@ import type {
   PatchMovieInput,
 } from "../schemas/movie.schema.js";
 
-export const createMovie: RequestHandler<
+const createMovie: RequestHandler<
   Record<string, never>,
   unknown,
   CreateMovieInput
@@ -18,7 +18,7 @@ export const createMovie: RequestHandler<
   return success(res, 201, movie, "successfully created the movie.");
 };
 
-export const updateMovie: RequestHandler<
+const updateMovie: RequestHandler<
   { id: string },
   unknown,
   CreateMovieInput
@@ -29,7 +29,7 @@ export const updateMovie: RequestHandler<
   return success(res, 200, movie, "successfully updated the movie.");
 };
 
-export const patchMovie: RequestHandler<
+const patchMovie: RequestHandler<
   MovieIdParams,
   unknown,
   PatchMovieInput
@@ -39,17 +39,17 @@ export const patchMovie: RequestHandler<
   return success(res, 200, updated, "movie updated");
 };
 
-export const getMovie: RequestHandler<MovieIdParams> = async (req, res) => {
+const getMovie: RequestHandler<MovieIdParams> = async (req, res) => {
   const movie = await movieService.getMovieById(req.params.id);
   return success(res, 200, movie, "successfully retreived the movie");
 };
 
-export const getAllMovies: RequestHandler = async (req, res) => {
+const getAllMovies: RequestHandler = async (_req, res) => {
   const movie = await movieService.fetchAllMovies();
   return success(res, 200, movie, "successfully retreived all the movies");
 };
 
-export const deleteMovie: RequestHandler<MovieIdParams> = async (req, res) => {
+const deleteMovie: RequestHandler<MovieIdParams> = async (req, res) => {
   const result = await movieService.deleteMovieById(req.params.id);
   return success(res, 200, result, "successfully deleted the movie.");
 };
