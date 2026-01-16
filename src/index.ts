@@ -6,6 +6,7 @@ import config from "./config/config.js";
 import { logger } from "./config/logger.js";
 import movieRouter from "./routes/movie.route.js";
 import { errorHandler } from "./middlewares/error-handler.js";
+import theatreRouter from "./routes/theatre.route.js";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get("/health", (_req, res, _next) => {
 });
 
 app.use(movieRouter);
+app.use(theatreRouter);
 
 app.use(errorHandler);
 
