@@ -5,6 +5,7 @@ import movieService from "../services/movie.service.js";
 import type {
   CreateMovieInput,
   MovieIdParams,
+  PatchMovieInput,
 } from "../schemas/movie.schema.js";
 
 export const createMovie: RequestHandler<
@@ -28,6 +29,16 @@ export const updateMovie: RequestHandler<
   return success(res, 200, movie, "successfully updated the movie.");
 };
 
+export const patchMovie: RequestHandler<
+  MovieIdParams,
+  unknown,
+  PatchMovieInput
+> = async (req, res) => {
+  const updated = await movieService.patchMovieById(req.params.id, req.body);
+
+  return success(res, 200, updated, "movie updated");
+};
+
 export const getMovie: RequestHandler<MovieIdParams> = async (req, res) => {
   const movie = await movieService.getMovieById(req.params.id);
   return success(res, 200, movie, "successfully retreived the movie");
@@ -41,6 +52,7 @@ export const deleteMovie: RequestHandler<MovieIdParams> = async (req, res) => {
 export default {
   createMovie,
   updateMovie,
+  patchMovie,
   getMovie,
   deleteMovie,
 };

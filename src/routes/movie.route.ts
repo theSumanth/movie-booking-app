@@ -4,6 +4,7 @@ import { validate } from "../middlewares/validate.js";
 import {
   createMovieSchema,
   movieIdParamSchema,
+  patchMovieSchema,
 } from "../schemas/movie.schema.js";
 
 const movieRouter = Router();
@@ -29,8 +30,15 @@ movieRouter.get(
 movieRouter.put(
   "/api/v1/movies/:id",
   validate(movieIdParamSchema, "params"),
-  validate(createMovieSchema, "body"),
+  validate(patchMovieSchema, "body"),
   movieController.updateMovie
+);
+
+movieRouter.patch(
+  "/api/v1/movies/:id",
+  validate(movieIdParamSchema, "params"),
+  validate(patchMovieSchema, "body"),
+  movieController.patchMovie
 );
 
 export default movieRouter;

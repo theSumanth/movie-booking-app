@@ -1,7 +1,10 @@
 import Movie from "../models/movie.model.js";
 import { NotFoundError } from "../errors/app-error.js";
 import type { MovieDto } from "../types/movie.types.js";
-import type { CreateMovieInput } from "../schemas/movie.schema.js";
+import type {
+  CreateMovieInput,
+  PatchMovieInput,
+} from "../schemas/movie.schema.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function toDto(doc: any): MovieDto {
@@ -35,6 +38,21 @@ async function updateMovieById(
   input: CreateMovieInput
 ): Promise<MovieDto> {
   const updatedDoc = await Movie.findByIdAndUpdate(id, input, { new: true });
+  if (!updatedDoc) throw new NotFoundError("Movie not found", { movieId: id });
+  return toDto(updatedDoc);
+}
+
+async function patchMovieById(
+  id: string,
+  updates: PatchMovieInput
+): Promise<MovieDto> {
+  const updatedDoc = await Movie.findByIdAndUpdate(
+    id,
+    { $set: updates },
+    { new: true }
+  );
+
+  if (!updatedDoc) throw new NotFoundError("Movie not found", { movieId: id });
   return toDto(updatedDoc);
 }
 
@@ -49,5 +67,6 @@ export default {
   getMovieById,
   createMovie,
   updateMovieById,
+  patchMovieById,
   deleteMovieById,
 };
