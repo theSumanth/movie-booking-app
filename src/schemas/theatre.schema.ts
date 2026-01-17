@@ -11,10 +11,17 @@ export const createTheatreSchema = z.object({
 
 export const updateTheatreSchema = createTheatreSchema;
 
+export const patchTheatreSchema = updateTheatreSchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided",
+  });
+
 export const theatreIdParamsSchema = z.object({
   id: objectIdSchema,
 });
 
 export type CreateTheatreInput = z.infer<typeof createTheatreSchema>;
 export type UpdateTheatreInput = z.infer<typeof updateTheatreSchema>;
+export type PatchTheatreInput = z.infer<typeof patchTheatreSchema>;
 export type TheatreIdParams = z.infer<typeof theatreIdParamsSchema>;

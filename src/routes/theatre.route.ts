@@ -4,6 +4,7 @@ import theatreController from "../controllers/theatre.controller.js";
 import { validate } from "../middlewares/validate.js";
 import {
   createTheatreSchema,
+  patchTheatreSchema,
   theatreIdParamsSchema,
   updateTheatreSchema,
 } from "../schemas/theatre.schema.js";
@@ -33,6 +34,13 @@ theatreRouter.put(
   validate(theatreIdParamsSchema, "params"),
   validate(updateTheatreSchema, "body"),
   theatreController.updateTheatre,
+);
+
+theatreRouter.patch(
+  "/api/v1/theatres/:id",
+  validate(theatreIdParamsSchema, "params"),
+  validate(patchTheatreSchema, "body"),
+  theatreController.patchTheatre,
 );
 
 theatreRouter.get("/api/v1/theatres", theatreController.getAllTheatres);

@@ -3,6 +3,7 @@ import { NotFoundError } from "../errors/app-error.js";
 import { assertValidObjectId } from "../utils/assert-object-id.js";
 import type {
   CreateTheatreInput,
+  PatchTheatreInput,
   UpdateTheatreInput,
 } from "../schemas/theatre.schema.js";
 import type { TheatreDto } from "../types/theatre.dto.js";
@@ -129,10 +130,39 @@ async function updateTheatre(
   return toDto(theatreDoc);
 }
 
+/**
+ * Partially updates an existing theatre (PATCH semantics).
+ *
+ * Only provided fields will be updated.
+ *
+ * @param id - Movie identifier (24-character BSON ObjectId string)
+ * @param updates - Partial theatre update payload
+ * @throws {NotFoundError} If the theatre does not exist
+ * @returns The updated theatre as a TheatreDto
+ */
+async function patchTheatre(
+  id: string,
+  updates: PatchTheatreInput,
+): Promise<TheatreDto> {
+  assertValidObjectId(id, "Theatre");
+  const theatreDoc = await Theatre.findByIdAndUpdate(id, updates, {
+    new: true,
+  })
+    .lean()
+    .exec();
+
+  if (!theatreDoc) {
+    throw new NotFoundError("Theatre not found", { theatreId: id });
+  }
+
+  return toDto(theatreDoc);
+}
+
 export default {
   createTheatre,
   deleteTheatre,
   getTheatre,
   fetchAllTheatres,
   updateTheatre,
+  patchTheatre,
 };
