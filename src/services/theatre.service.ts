@@ -27,7 +27,14 @@ async function deleteTheatre(id: string): Promise<{ deletedCount: number }> {
   return { deletedCount: result.deletedCount ?? 0 };
 }
 
+async function getTheatre(id: string): Promise<TheatreDto> {
+  const theatreDoc = await Theatre.findById(id);
+  if (!theatreDoc) throw new NotFoundError("Theatre not found", { id: id });
+  return toDto(theatreDoc);
+}
+
 export default {
   createTheatre,
   deleteTheatre,
+  getTheatre,
 };

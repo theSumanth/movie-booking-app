@@ -29,7 +29,17 @@ const deleteTheatre: RequestHandler<TheatreIdParams, unknown, null> = async (
   );
 };
 
+const getTheatre: RequestHandler<TheatreIdParams, unknown, null> = async (
+  req,
+  res,
+) => {
+  const { id } = req.params;
+  const theatre = await theatreService.getTheatre(id);
+  return success(res, 200, theatre, "successfully fetched the theatre");
+};
+
 export default {
   createTheatre,
   deleteTheatre,
+  getTheatre,
 };

@@ -21,4 +21,10 @@ theatreRouter.delete(
   theatreController.deleteTheatre,
 );
 
+theatreRouter.get(
+  "/api/v1/theatres/:id",
+  validate(theatreIdParamsSchema, "params"),
+  theatreController.getTheatre,
+);
+
 export default theatreRouter;
