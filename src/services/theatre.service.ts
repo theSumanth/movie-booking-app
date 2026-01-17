@@ -34,8 +34,14 @@ async function getTheatre(id: string): Promise<TheatreDto> {
   return toDto(theatreDoc);
 }
 
+async function fetchAllTheatres(): Promise<TheatreDto[]> {
+  const theatreDocs = await Theatre.find().lean().exec();
+  return theatreDocs.map(toDto);
+}
+
 export default {
   createTheatre,
   deleteTheatre,
   getTheatre,
+  fetchAllTheatres,
 };

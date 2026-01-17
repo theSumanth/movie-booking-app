@@ -27,4 +27,6 @@ theatreRouter.get(
   theatreController.getTheatre,
 );
 
+theatreRouter.get("/api/v1/theatres", theatreController.getAllTheatres);
+
 export default theatreRouter;

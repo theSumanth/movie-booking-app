@@ -38,8 +38,14 @@ const getTheatre: RequestHandler<TheatreIdParams, unknown, null> = async (
   return success(res, 200, theatre, "successfully fetched the theatre");
 };
 
+const getAllTheatres: RequestHandler = async (req, res) => {
+  const theatre = await theatreService.fetchAllTheatres();
+  return success(res, 200, theatre, "successfully fetched all the theatres");
+};
+
 export default {
   createTheatre,
   deleteTheatre,
   getTheatre,
+  getAllTheatres,
 };
