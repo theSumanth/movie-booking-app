@@ -7,6 +7,7 @@ import type { TheatreDto } from "../types/theatre.dto.js";
 function toDto(doc: any): TheatreDto {
   const obj = doc.toObject ? doc.toObject() : doc;
   return {
+    _id: obj._id,
     name: obj.name,
     description: obj.description,
     city: obj.city,
