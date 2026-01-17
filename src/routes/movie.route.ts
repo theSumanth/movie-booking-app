@@ -6,6 +6,7 @@ import {
   createMovieSchema,
   movieIdParamsSchema,
   patchMovieSchema,
+  updateMovieSchema,
 } from "../schemas/movie.schema.js";
 
 const movieRouter = Router();
@@ -33,7 +34,7 @@ movieRouter.get("/api/v1/movies", movieController.getAllMovies);
 movieRouter.put(
   "/api/v1/movies/:id",
   validate(movieIdParamsSchema, "params"),
-  validate(patchMovieSchema, "body"),
+  validate(updateMovieSchema, "body"),
   movieController.updateMovie,
 );
 

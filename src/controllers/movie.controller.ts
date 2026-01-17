@@ -6,6 +6,7 @@ import type {
   CreateMovieInput,
   MovieIdParams,
   PatchMovieInput,
+  UpdateMovieInput,
 } from "../schemas/movie.schema.js";
 
 /**
@@ -30,7 +31,7 @@ const createMovie: RequestHandler<
 const updateMovie: RequestHandler<
   MovieIdParams,
   unknown,
-  CreateMovieInput
+  UpdateMovieInput
 > = async (req, res) => {
   const { id } = req.params;
   const movie = await movieService.updateMovieById(id, req.body);

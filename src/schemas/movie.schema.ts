@@ -13,7 +13,9 @@ export const createMovieSchema = z.object({
   releaseStatus: z.string().optional(),
 });
 
-export const patchMovieSchema = createMovieSchema
+export const updateMovieSchema = createMovieSchema;
+
+export const patchMovieSchema = updateMovieSchema
   .partial()
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided",
@@ -24,5 +26,6 @@ export const movieIdParamsSchema = z.object({
 });
 
 export type CreateMovieInput = z.infer<typeof createMovieSchema>;
+export type UpdateMovieInput = z.infer<typeof updateMovieSchema>;
 export type PatchMovieInput = z.infer<typeof patchMovieSchema>;
 export type MovieIdParams = z.infer<typeof movieIdParamsSchema>;
