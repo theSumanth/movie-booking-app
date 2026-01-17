@@ -1,8 +1,6 @@
 import { z } from "zod";
 
-export const objectIdSchema = z
-  .string()
-  .regex(/^[0-9a-fA-F]{24}$/, "Invalid ObjectId");
+import { objectIdSchema } from "./BSON.schema.js";
 
 export const createMovieSchema = z.object({
   name: z.string().min(1, "name is required"),
@@ -21,10 +19,10 @@ export const patchMovieSchema = createMovieSchema
     message: "At least one field must be provided",
   });
 
-export const movieIdParamSchema = z.object({
+export const movieIdParamsSchema = z.object({
   id: objectIdSchema,
 });
 
 export type CreateMovieInput = z.infer<typeof createMovieSchema>;
 export type PatchMovieInput = z.infer<typeof patchMovieSchema>;
-export type MovieIdParams = z.infer<typeof movieIdParamSchema>;
+export type MovieIdParams = z.infer<typeof movieIdParamsSchema>;

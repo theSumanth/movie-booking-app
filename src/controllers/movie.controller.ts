@@ -19,7 +19,7 @@ const createMovie: RequestHandler<
 };
 
 const updateMovie: RequestHandler<
-  { id: string },
+  MovieIdParams,
   unknown,
   CreateMovieInput
 > = async (req, res) => {
