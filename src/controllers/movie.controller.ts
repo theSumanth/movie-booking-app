@@ -8,6 +8,15 @@ import type {
   PatchMovieInput,
 } from "../schemas/movie.schema.js";
 
+/**
+ * Movie HTTP controllers.
+ *
+ * Responsible for handling HTTP requests, invoking the movie service layer,
+ * and returning standardized HTTP responses.
+ *
+ * Validation, authentication, and error handling are applied via middleware.
+ */
+
 const createMovie: RequestHandler<
   Record<string, never>,
   unknown,

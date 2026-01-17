@@ -6,6 +6,15 @@ import type {
 import theatreService from "../services/theatre.service.js";
 import { success } from "../utils/response.js";
 
+/**
+ * Theatre HTTP controllers.
+ *
+ * Responsible for handling HTTP requests, invoking the theatre service layer,
+ * and returning standardized HTTP responses.
+ *
+ * Validation, authentication, and error handling are applied via middleware.
+ */
+
 const createTheatre: RequestHandler<
   Record<string, never>,
   unknown,
