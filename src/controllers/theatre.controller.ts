@@ -31,7 +31,7 @@ const deleteTheatre: RequestHandler<TheatreIdParams, unknown, null> = async (
   res,
 ) => {
   const { id } = req.params;
-  const result = await theatreService.deleteTheatre(id);
+  const result = await theatreService.deleteTheatreById(id);
   return success(
     res,
     200,
@@ -45,7 +45,7 @@ const getTheatre: RequestHandler<TheatreIdParams, unknown, null> = async (
   res,
 ) => {
   const { id } = req.params;
-  const theatre = await theatreService.getTheatre(id);
+  const theatre = await theatreService.getTheatreById(id);
   return success(res, 200, theatre, "successfully fetched the theatre");
 };
 
@@ -60,7 +60,7 @@ const updateTheatre: RequestHandler<
   UpdateTheatreInput
 > = async (req, res) => {
   const { id } = req.params;
-  const theatre = await theatreService.updateTheatre(id, req.body);
+  const theatre = await theatreService.updateTheatreById(id, req.body);
   return success(res, 200, theatre, "successfully updated the theatre");
 };
 
@@ -70,7 +70,7 @@ const patchTheatre: RequestHandler<
   PatchTheatreInput
 > = async (req, res) => {
   const { id } = req.params;
-  const theatre = await theatreService.patchTheatre(id, req.body);
+  const theatre = await theatreService.patchTheatreById(id, req.body);
   return success(res, 200, theatre, "successfully updated the theatre");
 };
 

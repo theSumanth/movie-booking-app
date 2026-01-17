@@ -58,7 +58,9 @@ async function createTheatre(input: CreateTheatreInput): Promise<TheatreDto> {
  * @throws {NotFoundError} If the theatre does not exist
  * @returns An object containing the number of deleted documents
  */
-async function deleteTheatre(id: string): Promise<{ deletedCount: number }> {
+async function deleteTheatreById(
+  id: string,
+): Promise<{ deletedCount: number }> {
   assertValidObjectId(id, "Theatre");
 
   const result = await Theatre.deleteOne({ _id: id });
@@ -77,7 +79,7 @@ async function deleteTheatre(id: string): Promise<{ deletedCount: number }> {
  * @throws {NotFoundError} If the theatre does not exist
  * @returns The requested theatre as a TheatreDto
  */
-async function getTheatre(id: string): Promise<TheatreDto> {
+async function getTheatreById(id: string): Promise<TheatreDto> {
   assertValidObjectId(id, "Theatre");
 
   const theatreDoc = await Theatre.findById(id).lean().exec();
@@ -112,7 +114,7 @@ async function fetchAllTheatres(): Promise<TheatreDto[]> {
  * @throws {NotFoundError} If the theatre does not exist
  * @returns The updated theatre as a TheatreDto
  */
-async function updateTheatre(
+async function updateTheatreById(
   id: string,
   updates: UpdateTheatreInput,
 ): Promise<TheatreDto> {
@@ -140,7 +142,7 @@ async function updateTheatre(
  * @throws {NotFoundError} If the theatre does not exist
  * @returns The updated theatre as a TheatreDto
  */
-async function patchTheatre(
+async function patchTheatreById(
   id: string,
   updates: PatchTheatreInput,
 ): Promise<TheatreDto> {
@@ -160,9 +162,9 @@ async function patchTheatre(
 
 export default {
   createTheatre,
-  deleteTheatre,
-  getTheatre,
+  deleteTheatreById,
+  getTheatreById,
   fetchAllTheatres,
-  updateTheatre,
-  patchTheatre,
+  updateTheatreById,
+  patchTheatreById,
 };
