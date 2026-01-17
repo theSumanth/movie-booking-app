@@ -1,7 +1,10 @@
 import Theatre from "../models/theatre.model.js";
 import { NotFoundError } from "../errors/app-error.js";
 import { assertValidObjectId } from "../utils/assert-object-id.js";
-import type { CreateTheatreInput } from "../schemas/theatre.schema.js";
+import type {
+  CreateTheatreInput,
+  UpdateTheatreInput,
+} from "../schemas/theatre.schema.js";
 import type { TheatreDto } from "../types/theatre.dto.js";
 
 /**
@@ -98,9 +101,38 @@ async function fetchAllTheatres(): Promise<TheatreDto[]> {
   return theatreDocs.map(toDto);
 }
 
+/**
+ * Replaces an existing theatre with a new version (PUT semantics).
+ *
+ * All fields must be provided in the updates.
+ *
+ * @param id - Theatre identifier (24-character BSON ObjectId string)
+ * @param updates - Full theatre payload
+ * @throws {NotFoundError} If the theatre does not exist
+ * @returns The updated theatre as a TheatreDto
+ */
+async function updateTheatre(
+  id: string,
+  updates: UpdateTheatreInput,
+): Promise<TheatreDto> {
+  assertValidObjectId(id, "Theatre");
+  const theatreDoc = await Theatre.findByIdAndUpdate(id, updates, {
+    new: true,
+  })
+    .lean()
+    .exec();
+
+  if (!theatreDoc) {
+    throw new NotFoundError("Theatre not found", { theatreId: id });
+  }
+
+  return toDto(theatreDoc);
+}
+
 export default {
   createTheatre,
   deleteTheatre,
   getTheatre,
   fetchAllTheatres,
+  updateTheatre,
 };

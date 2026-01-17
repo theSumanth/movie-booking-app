@@ -2,6 +2,7 @@ import type { RequestHandler } from "express";
 import type {
   CreateTheatreInput,
   TheatreIdParams,
+  UpdateTheatreInput,
 } from "../schemas/theatre.schema.js";
 import theatreService from "../services/theatre.service.js";
 import { success } from "../utils/response.js";
@@ -52,9 +53,20 @@ const getAllTheatres: RequestHandler = async (req, res) => {
   return success(res, 200, theatre, "successfully fetched all the theatres");
 };
 
+const updateTheatre: RequestHandler<
+  TheatreIdParams,
+  unknown,
+  UpdateTheatreInput
+> = async (req, res) => {
+  const { id } = req.params;
+  const theatre = await theatreService.updateTheatre(id, req.body);
+  return success(res, 200, theatre, "successfully updated the theatre");
+};
+
 export default {
   createTheatre,
   deleteTheatre,
   getTheatre,
   getAllTheatres,
+  updateTheatre,
 };

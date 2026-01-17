@@ -9,9 +9,12 @@ export const createTheatreSchema = z.object({
   address: z.string().optional(),
 });
 
+export const updateTheatreSchema = createTheatreSchema;
+
 export const theatreIdParamsSchema = z.object({
   id: objectIdSchema,
 });
 
 export type CreateTheatreInput = z.infer<typeof createTheatreSchema>;
+export type UpdateTheatreInput = z.infer<typeof updateTheatreSchema>;
 export type TheatreIdParams = z.infer<typeof theatreIdParamsSchema>;

@@ -5,6 +5,7 @@ import { validate } from "../middlewares/validate.js";
 import {
   createTheatreSchema,
   theatreIdParamsSchema,
+  updateTheatreSchema,
 } from "../schemas/theatre.schema.js";
 
 const theatreRouter = Router();
@@ -25,6 +26,13 @@ theatreRouter.get(
   "/api/v1/theatres/:id",
   validate(theatreIdParamsSchema, "params"),
   theatreController.getTheatre,
+);
+
+theatreRouter.put(
+  "/api/v1/theatres/:id",
+  validate(theatreIdParamsSchema, "params"),
+  validate(updateTheatreSchema, "body"),
+  theatreController.updateTheatre,
 );
 
 theatreRouter.get("/api/v1/theatres", theatreController.getAllTheatres);
