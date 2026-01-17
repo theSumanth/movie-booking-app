@@ -1,4 +1,5 @@
 import z from "zod";
+import { objectIdSchema } from "./BSON.schema.js";
 
 export const createTheatreSchema = z.object({
   name: z.string().min(2, "name is required"),
@@ -8,4 +9,9 @@ export const createTheatreSchema = z.object({
   address: z.string().optional(),
 });
 
+export const theatreIdParamsSchema = z.object({
+  id: objectIdSchema,
+});
+
 export type CreateTheatreInput = z.infer<typeof createTheatreSchema>;
+export type TheatreIdParams = z.infer<typeof theatreIdParamsSchema>;

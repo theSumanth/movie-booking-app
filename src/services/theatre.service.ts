@@ -1,3 +1,4 @@
+import { NotFoundError } from "../errors/app-error.js";
 import Theatre from "../models/theatre.model.js";
 import type { CreateTheatreInput } from "../schemas/theatre.schema.js";
 import type { TheatreDto } from "../types/theatre.dto.js";
@@ -19,6 +20,14 @@ async function createTheatre(input: CreateTheatreInput): Promise<TheatreDto> {
   return toDto(theatreDoc);
 }
 
+async function deleteTheatre(id: string): Promise<{ deletedCount: number }> {
+  const result = await Theatre.deleteOne({ _id: id });
+  if (result.deletedCount === 0)
+    throw new NotFoundError("Theatre not found", result);
+  return { deletedCount: result.deletedCount ?? 0 };
+}
+
 export default {
   createTheatre,
+  deleteTheatre,
 };

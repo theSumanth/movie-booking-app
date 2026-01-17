@@ -1,5 +1,8 @@
 import type { RequestHandler } from "express";
-import type { CreateTheatreInput } from "../schemas/theatre.schema.js";
+import type {
+  CreateTheatreInput,
+  TheatreIdParams,
+} from "../schemas/theatre.schema.js";
 import theatreService from "../services/theatre.service.js";
 import { success } from "../utils/response.js";
 
@@ -12,6 +15,21 @@ const createTheatre: RequestHandler<
   return success(res, 201, theatre, "successfully created the theatre");
 };
 
+const deleteTheatre: RequestHandler<TheatreIdParams, unknown, null> = async (
+  req,
+  res,
+) => {
+  const { id } = req.params;
+  const result = await theatreService.deleteTheatre(id);
+  return success(
+    res,
+    200,
+    result,
+    `successfully deleted the theatre, id: ${id}`,
+  );
+};
+
 export default {
   createTheatre,
+  deleteTheatre,
 };
