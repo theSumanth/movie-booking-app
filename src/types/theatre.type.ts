@@ -1,4 +1,4 @@
-import type { MovieDto } from "./movie.dto.js";
+import type { MovieDto } from "./movie.type.js";
 
 export interface TheatreDto {
   _id: string;

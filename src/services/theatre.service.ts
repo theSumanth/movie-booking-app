@@ -4,9 +4,10 @@ import { assertValidObjectId } from "../utils/assert-object-id.js";
 import type {
   CreateTheatreInput,
   PatchTheatreInput,
+  TheatreFilterQuery,
   UpdateTheatreInput,
 } from "../schemas/theatre.schema.js";
-import type { TheatreDto } from "../types/theatre.dto.js";
+import type { TheatreDto } from "../types/theatre.type.js";
 import Movie from "../models/movie.model.js";
 import mongoose from "mongoose";
 import { logger } from "../config/logger.js";
@@ -76,15 +77,44 @@ async function getTheatreById(id: string): Promise<TheatreDto> {
 }
 
 /**
- * Fetches all theatres.
+ * Fetches theatres based on optional filters and pagination.
  *
- * Uses `.lean()` for better read performance since no document mutation
- * is required.
+ * Supported filters:
+ * - `city`: Filter theatres by city
+ * - `pincode`: Filter theatres by pincode
+ * - `name`: Case-insensitive partial match on theatre name
+ * - `movieId`: Fetch theatres that are playing a specific movie
  *
- * @returns An array of TheatreDto objects (empty array if no theatres exist)
+ * Pagination:
+ * - `page`: Page number (1-based, default: 1)
+ * - `limit`: Number of records per page (default: 20, max: 100)
+ *
+ * Notes:
+ * - Uses `.lean()` for better read performance since no document mutation
+ *   is required.
+ * - If no filters are provided, all theatres are returned (paginated).
+ *
+ * @param filters - Optional query filters and pagination parameters
+ * @returns An array of TheatreDto objects (empty array if no theatres match)
  */
-async function fetchAllTheatres(): Promise<TheatreDto[]> {
-  const theatreDocs = await Theatre.find().lean().exec();
+async function fetchAllTheatres(
+  filters: TheatreFilterQuery = {},
+): Promise<TheatreDto[]> {
+  const { city, pincode, name, movieId, page = 1, limit = 20 } = filters;
+
+  const query: Record<string, unknown> = {};
+
+  if (city) query.city = city;
+  if (pincode) query.pincode = pincode;
+  if (name) query.name = { $regex: name, $options: "i" }; // case-insensitive search
+  if (movieId) query.movies = movieId;
+
+  const theatreDocs = await Theatre.find(query)
+    .skip((page - 1) * limit)
+    .limit(limit)
+    .lean()
+    .exec();
+
   return theatreDocs.map(toTheatreDto);
 }
 

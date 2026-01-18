@@ -2,6 +2,7 @@ import type { RequestHandler } from "express";
 import type {
   CreateTheatreInput,
   PatchTheatreInput,
+  TheatreFilterQuery,
   TheatreIdParams,
   TheatreMoviesPatchInput,
   UpdateTheatreInput,
@@ -50,8 +51,13 @@ const getTheatre: RequestHandler<TheatreIdParams, unknown, null> = async (
   return success(res, 200, theatre, "successfully fetched the theatre");
 };
 
-const getAllTheatres: RequestHandler = async (req, res) => {
-  const theatre = await theatreService.fetchAllTheatres();
+const getAllTheatres: RequestHandler<
+  Record<string, never>,
+  unknown,
+  null,
+  TheatreFilterQuery
+> = async (req, res) => {
+  const theatre = await theatreService.fetchAllTheatres(req.query);
   return success(res, 200, theatre, "successfully fetched all the theatres");
 };
 

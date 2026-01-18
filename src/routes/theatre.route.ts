@@ -5,6 +5,7 @@ import { validate } from "../middlewares/validate.js";
 import {
   createTheatreSchema,
   patchTheatreSchema,
+  theatreFilterQuery,
   theatreIdParamsSchema,
   theatreMoviesPatchSchema,
   updateTheatreSchema,
@@ -51,6 +52,10 @@ theatreRouter.patch(
   theatreController.patchTheatreMovies,
 );
 
-theatreRouter.get("/api/v1/theatres", theatreController.getAllTheatres);
+theatreRouter.get(
+  "/api/v1/theatres",
+  validate(theatreFilterQuery, "params"),
+  theatreController.getAllTheatres,
+);
 
 export default theatreRouter;

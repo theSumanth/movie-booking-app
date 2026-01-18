@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import mongoose from "mongoose";
-import type { MovieDto } from "../types/movie.dto.js";
-import type { TheatreDto } from "../types/theatre.dto.js";
+import type { MovieDto } from "../types/movie.type.js";
+import type { TheatreDto } from "../types/theatre.type.js";
 
 /**
  * Converts a Mongoose document or plain object into a MovieDto.
