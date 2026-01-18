@@ -1,5 +1,5 @@
 import z from "zod";
-import { objectIdSchema } from "./BSON.schema.js";
+import { objectIdSchema } from "./common.schema.js";
 
 export const createTheatreSchema = z.object({
   name: z.string().min(2, "name is required"),
