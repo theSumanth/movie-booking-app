@@ -98,6 +98,21 @@ const patchTheatreMovies: RequestHandler<
   return success(res, 200, theatre, "theatre updated");
 };
 
+const getMoviesFromATheatre: RequestHandler<TheatreIdParams, unknown> = async (
+  req,
+  res,
+) => {
+  const { id } = req.params;
+  const movies = await theatreService.getMoviesFromATheatre(id);
+
+  return success(
+    res,
+    200,
+    movies,
+    `successfully fetched movies in theatre, theatreId: ${id}`,
+  );
+};
+
 export default {
   createTheatre,
   deleteTheatre,
@@ -106,4 +121,5 @@ export default {
   updateTheatre,
   patchTheatre,
   patchTheatreMovies,
+  getMoviesFromATheatre,
 };

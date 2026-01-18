@@ -11,7 +11,8 @@ import type { TheatreDto } from "../types/theatre.type.js";
 import Movie from "../models/movie.model.js";
 import mongoose from "mongoose";
 import { logger } from "../config/logger.js";
-import { toTheatreDto } from "../utils/toDto.js";
+import { toMovieDto, toTheatreDto } from "../utils/toDto.js";
+import type { MovieDto } from "../types/movie.type.js";
 
 /**
  * Theatre service layer.
@@ -239,6 +240,23 @@ async function upsertTheatreMoviesById(
   return toTheatreDto(updatedTheatre);
 }
 
+async function getMoviesFromATheatre(theatreId: string): Promise<MovieDto[]> {
+  assertValidObjectId(theatreId, "Theatre");
+  const theatreDoc = await Theatre.findById(theatreId)
+    .select("movies")
+    .populate("movies")
+    .lean()
+    .exec();
+
+  logger.info(theatreDoc, "movies in theatre");
+  if (!theatreDoc)
+    throw new NotFoundError("Theatre / Movies not found.", { theatreId });
+
+  return Array.isArray(theatreDoc.movies)
+    ? theatreDoc.movies.map(toMovieDto)
+    : [];
+}
+
 export default {
   createTheatre,
   deleteTheatreById,
@@ -247,4 +265,5 @@ export default {
   updateTheatreById,
   patchTheatreById,
   upsertTheatreMoviesById,
+  getMoviesFromATheatre,
 };

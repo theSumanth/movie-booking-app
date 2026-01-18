@@ -58,4 +58,10 @@ theatreRouter.get(
   theatreController.getAllTheatres,
 );
 
+theatreRouter.get(
+  "/api/v1/theatres/:id/movies",
+  validate(theatreIdParamsSchema, "params"),
+  theatreController.getMoviesFromATheatre,
+);
+
 export default theatreRouter;
