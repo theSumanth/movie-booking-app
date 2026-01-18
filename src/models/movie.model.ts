@@ -1,6 +1,6 @@
-import mongoose from "mongoose";
+import { Schema, model } from "mongoose";
 
-const movieSchema = new mongoose.Schema(
+const movieSchema = new Schema(
   {
     name: {
       type: String,
@@ -31,15 +31,15 @@ const movieSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    relaseStatus: {
+    releaseStatus: {
       type: String,
       required: true,
       default: "RELEASED",
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-const Movie = mongoose.model("Movie", movieSchema);
+const Movie = model("Movie", movieSchema);
 
 export default Movie;
