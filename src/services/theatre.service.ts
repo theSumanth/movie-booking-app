@@ -152,7 +152,7 @@ async function updateTheatreById(
  *
  * Only provided fields will be updated.
  *
- * @param id - Movie identifier (24-character BSON ObjectId string)
+ * @param id - Theatre identifier (24-character BSON ObjectId string)
  * @param updates - Partial theatre update payload
  * @throws {NotFoundError} If the theatre does not exist
  * @returns The updated theatre as a TheatreDto
@@ -178,7 +178,7 @@ async function patchTheatreById(
 /**
  * Bulk add or remove movies from a theatre.
  *
- * @param theatreId - Theatre ObjectId
+ * @param theatreId - Theatre identifier (24-character BSON ObjectId string)
  * @param movieIds - Array of Movie ObjectIds
  * @param insert - true to add, false to remove
  * @returns Updated theatre with populated movies
@@ -240,6 +240,12 @@ async function upsertTheatreMoviesById(
   return toTheatreDto(updatedTheatre);
 }
 
+/**
+ * Fetch Movies which are running in a specific Theatre
+ *
+ * @param theatreId - Theatre identifier (24-character BSON ObjectId string)
+ * @returns Movies array which are running in the specified Theatre
+ */
 async function getMoviesFromATheatre(theatreId: string): Promise<MovieDto[]> {
   assertValidObjectId(theatreId, "Theatre");
   const theatreDoc = await Theatre.findById(theatreId)
