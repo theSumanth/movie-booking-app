@@ -24,6 +24,11 @@ const theatreSchema = new Schema(
   { timestamps: true },
 );
 
+theatreSchema.index({ city: 1 });
+theatreSchema.index({ pincode: 1 });
+theatreSchema.index({ movies: 1 });
+theatreSchema.index({ name: 1 });
+
 const Theatre = model("Theatre", theatreSchema);
 
 export default Theatre;
