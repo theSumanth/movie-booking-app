@@ -3,6 +3,7 @@ import type {
   CreateTheatreInput,
   PatchTheatreInput,
   TheatreIdParams,
+  TheatreMoviesPatchInput,
   UpdateTheatreInput,
 } from "../schemas/theatre.schema.js";
 import theatreService from "../services/theatre.service.js";
@@ -74,6 +75,23 @@ const patchTheatre: RequestHandler<
   return success(res, 200, theatre, "successfully updated the theatre");
 };
 
+const patchTheatreMovies: RequestHandler<
+  { id: string },
+  unknown,
+  TheatreMoviesPatchInput
+> = async (req, res) => {
+  const { id } = req.params;
+  const { movieIds, insert } = req.body;
+
+  const theatre = await theatreService.upsertTheatreMoviesById(
+    id,
+    movieIds,
+    insert,
+  );
+
+  return success(res, 200, theatre, "theatre updated");
+};
+
 export default {
   createTheatre,
   deleteTheatre,
@@ -81,4 +99,5 @@ export default {
   getAllTheatres,
   updateTheatre,
   patchTheatre,
+  patchTheatreMovies,
 };

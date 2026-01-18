@@ -1,3 +1,5 @@
+import type { MovieDto } from "./movie.dto.js";
+
 export interface TheatreDto {
   _id: string;
   name: string;
@@ -5,4 +7,5 @@ export interface TheatreDto {
   pincode: string;
   city: string;
   address?: string;
+  movies: MovieDto[];
 }

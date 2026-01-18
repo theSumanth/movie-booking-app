@@ -1,0 +1,55 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import mongoose from "mongoose";
+import type { MovieDto } from "../types/movie.dto.js";
+import type { TheatreDto } from "../types/theatre.dto.js";
+
+/**
+ * Converts a Mongoose document or plain object into a MovieDto.
+ *
+ * This function acts as a boundary between the persistence layer
+ * (Mongoose documents) and the API layer (DTOs).
+ *
+ * @param doc - Mongoose document or plain object representing a movie
+ * @returns MovieDto suitable for API responses
+ */
+export function toMovieDto(doc: any): MovieDto {
+  const obj = doc.toObject ? doc.toObject() : doc;
+
+  return {
+    _id: String(obj._id),
+    name: obj.name,
+    description: obj.description,
+    casts: obj.casts || [],
+    director: obj.director,
+    language: obj.language,
+    releaseDate: obj.releaseDate?.toISOString?.() ?? obj.releaseDate,
+    trailerUrl: obj.trailerUrl,
+    releaseStatus: obj.releaseStatus,
+  };
+}
+
+/**
+ * Converts a Mongoose document or plain object into a TheatreDto.
+ *
+ * @param doc - Mongoose document or plain object representing a theatre
+ * @returns TheatreDto suitable for API responses
+ */
+export function toTheatreDto(doc: any): TheatreDto {
+  const obj = doc.toObject ? doc.toObject() : doc;
+
+  return {
+    _id: String(obj._id),
+    name: obj.name,
+    description: obj.description,
+    city: obj.city,
+    pincode: obj.pincode,
+    address: obj.address,
+    movies: Array.isArray(obj.movies)
+      ? obj.movies.map((m: any) =>
+          typeof m === "string" || m instanceof mongoose.Types.ObjectId
+            ? { _id: String(m), name: "" } // or throw / skip if unpopulated
+            : toMovieDto(m),
+        )
+      : [],
+  };
+}

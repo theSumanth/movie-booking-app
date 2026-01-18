@@ -1,6 +1,6 @@
-import mongoose from "mongoose";
+import { Schema, model } from "mongoose";
 
-const theatreSchema = new mongoose.Schema(
+const theatreSchema = new Schema(
   {
     name: {
       type: String,
@@ -16,10 +16,14 @@ const theatreSchema = new mongoose.Schema(
       required: true,
     },
     address: String,
+    movies: {
+      type: [Schema.Types.ObjectId],
+      ref: "Movie",
+    },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-const Theatre = mongoose.model("Theatre", theatreSchema);
+const Theatre = model("Theatre", theatreSchema);
 
 export default Theatre;

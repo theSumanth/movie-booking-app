@@ -7,6 +7,10 @@ import type {
   UpdateTheatreInput,
 } from "../schemas/theatre.schema.js";
 import type { TheatreDto } from "../types/theatre.dto.js";
+import Movie from "../models/movie.model.js";
+import mongoose from "mongoose";
+import { logger } from "../config/logger.js";
+import { toTheatreDto } from "../utils/toDto.js";
 
 /**
  * Theatre service layer.
@@ -21,26 +25,6 @@ import type { TheatreDto } from "../types/theatre.dto.js";
  */
 
 /**
- * Converts a Mongoose document or plain object into a TheatreDto.
- *
- * @param doc - Mongoose document or plain object representing a theatre
- * @returns TheatreDto suitable for API responses
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function toDto(doc: any): TheatreDto {
-  const obj = doc.toObject ? doc.toObject() : doc;
-
-  return {
-    _id: String(obj._id),
-    name: obj.name,
-    description: obj.description,
-    city: obj.city,
-    pincode: obj.pincode,
-    address: obj.address,
-  };
-}
-
-/**
  * Creates a new theatre.
  *
  * @param input - Validated theatre creation payload
@@ -48,7 +32,7 @@ function toDto(doc: any): TheatreDto {
  */
 async function createTheatre(input: CreateTheatreInput): Promise<TheatreDto> {
   const theatreDoc = await Theatre.create(input);
-  return toDto(theatreDoc);
+  return toTheatreDto(theatreDoc);
 }
 
 /**
@@ -88,7 +72,7 @@ async function getTheatreById(id: string): Promise<TheatreDto> {
     throw new NotFoundError("Theatre not found", { theatreId: id });
   }
 
-  return toDto(theatreDoc);
+  return toTheatreDto(theatreDoc);
 }
 
 /**
@@ -101,7 +85,7 @@ async function getTheatreById(id: string): Promise<TheatreDto> {
  */
 async function fetchAllTheatres(): Promise<TheatreDto[]> {
   const theatreDocs = await Theatre.find().lean().exec();
-  return theatreDocs.map(toDto);
+  return theatreDocs.map(toTheatreDto);
 }
 
 /**
@@ -129,7 +113,7 @@ async function updateTheatreById(
     throw new NotFoundError("Theatre not found", { theatreId: id });
   }
 
-  return toDto(theatreDoc);
+  return toTheatreDto(theatreDoc);
 }
 
 /**
@@ -157,7 +141,72 @@ async function patchTheatreById(
     throw new NotFoundError("Theatre not found", { theatreId: id });
   }
 
-  return toDto(theatreDoc);
+  return toTheatreDto(theatreDoc);
+}
+
+/**
+ * Bulk add or remove movies from a theatre.
+ *
+ * @param theatreId - Theatre ObjectId
+ * @param movieIds - Array of Movie ObjectIds
+ * @param insert - true to add, false to remove
+ * @returns Updated theatre with populated movies
+ */
+async function upsertTheatreMoviesById(
+  theatreId: string,
+  movieIds: string[],
+  insert: boolean,
+): Promise<TheatreDto> {
+  assertValidObjectId(theatreId, "Theatre");
+
+  // Defensive check for each movie id
+  for (const movieId of movieIds) {
+    assertValidObjectId(movieId, "Movie");
+  }
+
+  const existingCount = await Movie.countDocuments({
+    _id: { $in: movieIds },
+  });
+
+  if (existingCount !== movieIds.length) {
+    throw new NotFoundError("One or more movies not found", {
+      movieIds,
+    });
+  }
+
+  const update = insert
+    ? {
+        $addToSet: {
+          movies: {
+            $each: movieIds.map((id) => new mongoose.Types.ObjectId(id)),
+          },
+        },
+      }
+    : {
+        $pull: {
+          movies: {
+            $in: movieIds.map((id) => new mongoose.Types.ObjectId(id)),
+          },
+        },
+      };
+
+  const updatedTheatre = await Theatre.findByIdAndUpdate(theatreId, update, {
+    new: true,
+  })
+    .populate({
+      path: "movies",
+      // select: "name releaseDate casts director language trailerUrl releaseStatus",
+    })
+    .lean()
+    .exec();
+
+  if (!updatedTheatre) {
+    throw new NotFoundError("Theatre not found", { theatreId });
+  }
+
+  logger.info(updatedTheatre, "updated theatreDoc");
+
+  return toTheatreDto(updatedTheatre);
 }
 
 export default {
@@ -167,4 +216,5 @@ export default {
   fetchAllTheatres,
   updateTheatreById,
   patchTheatreById,
+  upsertTheatreMoviesById,
 };

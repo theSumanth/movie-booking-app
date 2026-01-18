@@ -6,6 +6,7 @@ import {
   createTheatreSchema,
   patchTheatreSchema,
   theatreIdParamsSchema,
+  theatreMoviesPatchSchema,
   updateTheatreSchema,
 } from "../schemas/theatre.schema.js";
 
@@ -41,6 +42,13 @@ theatreRouter.patch(
   validate(theatreIdParamsSchema, "params"),
   validate(patchTheatreSchema, "body"),
   theatreController.patchTheatre,
+);
+
+theatreRouter.patch(
+  "/api/v1/theatres/:id/movies",
+  validate(theatreIdParamsSchema, "params"),
+  validate(theatreMoviesPatchSchema, "body"),
+  theatreController.patchTheatreMovies,
 );
 
 theatreRouter.get("/api/v1/theatres", theatreController.getAllTheatres);

@@ -6,6 +6,7 @@ import type {
   PatchMovieInput,
 } from "../schemas/movie.schema.js";
 import { assertValidObjectId } from "../utils/assert-object-id.js";
+import { toMovieDto } from "../utils/toDto.js";
 
 /**
  * Movie service layer.
@@ -18,32 +19,6 @@ import { assertValidObjectId } from "../utils/assert-object-id.js";
  * - Enforce domain-level invariants
  * - Map persistence models to API-facing DTOs
  */
-
-/**
- * Converts a Mongoose document or plain object into a MovieDto.
- *
- * This function acts as a boundary between the persistence layer
- * (Mongoose documents) and the API layer (DTOs).
- *
- * @param doc - Mongoose document or plain object representing a movie
- * @returns MovieDto suitable for API responses
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function toDto(doc: any): MovieDto {
-  const obj = doc.toObject ? doc.toObject() : doc;
-
-  return {
-    _id: String(obj._id),
-    name: obj.name,
-    description: obj.description,
-    casts: obj.casts || [],
-    director: obj.director,
-    language: obj.language,
-    releaseDate: obj.releaseDate?.toISOString?.() ?? obj.releaseDate,
-    trailerUrl: obj.trailerUrl,
-    releaseStatus: obj.releaseStatus,
-  };
-}
 
 /**
  * Fetches a single movie by its MongoDB ObjectId.
@@ -61,7 +36,7 @@ async function getMovieById(id: string): Promise<MovieDto> {
     throw new NotFoundError("Movie not found", { movieId: id });
   }
 
-  return toDto(movieDoc);
+  return toMovieDto(movieDoc);
 }
 
 /**
@@ -74,7 +49,7 @@ async function getMovieById(id: string): Promise<MovieDto> {
  */
 async function fetchAllMovies(): Promise<MovieDto[]> {
   const movieDocs = await Movie.find().lean().exec();
-  return movieDocs.map(toDto);
+  return movieDocs.map(toMovieDto);
 }
 
 /**
@@ -85,7 +60,7 @@ async function fetchAllMovies(): Promise<MovieDto[]> {
  */
 async function createMovie(input: CreateMovieInput): Promise<MovieDto> {
   const createdDoc = await Movie.create(input);
-  return toDto(createdDoc);
+  return toMovieDto(createdDoc);
 }
 
 /**
@@ -114,7 +89,7 @@ async function updateMovieById(
     throw new NotFoundError("Movie not found", { movieId: id });
   }
 
-  return toDto(updatedDoc);
+  return toMovieDto(updatedDoc);
 }
 
 /**
@@ -145,7 +120,7 @@ async function patchMovieById(
     throw new NotFoundError("Movie not found", { movieId: id });
   }
 
-  return toDto(updatedDoc);
+  return toMovieDto(updatedDoc);
 }
 
 /**

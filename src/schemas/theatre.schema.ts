@@ -21,7 +21,13 @@ export const theatreIdParamsSchema = z.object({
   id: objectIdSchema,
 });
 
+export const theatreMoviesPatchSchema = z.object({
+  movieIds: z.array(objectIdSchema).min(1, "At least one movieId is required"),
+  insert: z.boolean(), // true = add, false = remove
+});
+
 export type CreateTheatreInput = z.infer<typeof createTheatreSchema>;
 export type UpdateTheatreInput = z.infer<typeof updateTheatreSchema>;
 export type PatchTheatreInput = z.infer<typeof patchTheatreSchema>;
 export type TheatreIdParams = z.infer<typeof theatreIdParamsSchema>;
+export type TheatreMoviesPatchInput = z.infer<typeof theatreMoviesPatchSchema>;
