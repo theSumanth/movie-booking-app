@@ -28,6 +28,11 @@ export const theatreIdParamsSchema = z.object({
   id: objectIdSchema,
 });
 
+export const theatreIdAndMovieIdParamsSchema = z.object({
+  theatreId: objectIdSchema,
+  movieId: objectIdSchema,
+});
+
 //query params
 export const theatreFilterQuery = z.object({
   // filters
@@ -52,5 +57,8 @@ export type PatchTheatreInput = z.infer<typeof patchTheatreSchema>;
 export type TheatreMoviesPatchInput = z.infer<typeof theatreMoviesPatchSchema>;
 
 export type TheatreIdParams = z.infer<typeof theatreIdParamsSchema>;
+export type TheatreIdMovieIdParams = z.infer<
+  typeof theatreIdAndMovieIdParamsSchema
+>;
 
 export type TheatreFilterQuery = z.infer<typeof theatreFilterQuery>;

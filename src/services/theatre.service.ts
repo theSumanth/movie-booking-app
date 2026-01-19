@@ -267,6 +267,32 @@ async function getMoviesFromATheatre(theatreId: string): Promise<MovieDto[]> {
     : [];
 }
 
+/**
+ * Check for a Movie if it is running in a particular Theatre
+ *
+ * @param theatreId - Theatre identifier (24-character BSON ObjectId string)
+ * @param movieId - Movie identifier (24-character BSON ObjectId string)
+ * @returns - True if movie is found, False otherwise
+ */
+async function checkMovieInATheatre(
+  theatreId: string,
+  movieId: string,
+): Promise<boolean> {
+  assertValidObjectId(theatreId, "Theatre");
+  assertValidObjectId(movieId, "Movie");
+
+  const theatreDoc = await Theatre.findById(theatreId)
+    .select("movies")
+    .lean()
+    .exec();
+
+  if (!theatreDoc) throw new NotFoundError("Theatre not found", { theatreId });
+
+  const exists =
+    theatreDoc.movies.findIndex((m) => m.toString() === movieId) !== -1;
+  return exists;
+}
+
 export default {
   createTheatre,
   deleteTheatreById,
@@ -276,4 +302,5 @@ export default {
   patchTheatreById,
   upsertTheatreMoviesById,
   getMoviesFromATheatre,
+  checkMovieInATheatre,
 };

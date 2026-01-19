@@ -6,6 +6,7 @@ import {
   createTheatreSchema,
   patchTheatreSchema,
   theatreFilterQuery,
+  theatreIdAndMovieIdParamsSchema,
   theatreIdParamsSchema,
   theatreMoviesPatchSchema,
   updateTheatreSchema,
@@ -62,6 +63,12 @@ theatreRouter.get(
   "/api/v1/theatres/:id/movies",
   validate(theatreIdParamsSchema, "params"),
   theatreController.getMoviesFromATheatre,
+);
+
+theatreRouter.get(
+  "/api/v1/theatres/:theatreId/movies/:movieId",
+  validate(theatreIdAndMovieIdParamsSchema, "params"),
+  theatreController.checkMovieInATheatre,
 );
 
 export default theatreRouter;

@@ -3,6 +3,7 @@ import type {
   CreateTheatreInput,
   PatchTheatreInput,
   TheatreFilterQuery,
+  TheatreIdMovieIdParams,
   TheatreIdParams,
   TheatreMoviesPatchInput,
   UpdateTheatreInput,
@@ -113,6 +114,21 @@ const getMoviesFromATheatre: RequestHandler<TheatreIdParams, unknown> = async (
   );
 };
 
+const checkMovieInATheatre: RequestHandler<TheatreIdMovieIdParams> = async (
+  req,
+  res,
+) => {
+  const { movieId, theatreId } = req.params;
+  const exists = await theatreService.checkMovieInATheatre(theatreId, movieId);
+
+  return success(
+    res,
+    200,
+    { exists },
+    `movie (${movieId}) is ${exists ? "running" : "not running"} in theatre (${theatreId})`,
+  );
+};
+
 export default {
   createTheatre,
   deleteTheatre,
@@ -122,4 +138,5 @@ export default {
   patchTheatre,
   patchTheatreMovies,
   getMoviesFromATheatre,
+  checkMovieInATheatre,
 };
