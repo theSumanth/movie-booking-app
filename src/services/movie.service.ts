@@ -6,7 +6,7 @@ import type {
   PatchMovieInput,
 } from "../schemas/movie.schema.js";
 import { assertValidObjectId } from "../utils/assert-object-id.js";
-import { toMovieDto } from "../utils/toDto.js";
+import { movieToDto } from "../utils/toDto.js";
 
 /**
  * Movie service layer.
@@ -36,7 +36,7 @@ async function getMovieById(id: string): Promise<MovieDto> {
     throw new NotFoundError("Movie not found", { movieId: id });
   }
 
-  return toMovieDto(movieDoc);
+  return movieToDto(movieDoc);
 }
 
 /**
@@ -49,7 +49,7 @@ async function getMovieById(id: string): Promise<MovieDto> {
  */
 async function fetchAllMovies(): Promise<MovieDto[]> {
   const movieDocs = await Movie.find().lean().exec();
-  return movieDocs.map(toMovieDto);
+  return movieDocs.map(movieToDto);
 }
 
 /**
@@ -60,7 +60,7 @@ async function fetchAllMovies(): Promise<MovieDto[]> {
  */
 async function createMovie(input: CreateMovieInput): Promise<MovieDto> {
   const createdDoc = await Movie.create(input);
-  return toMovieDto(createdDoc);
+  return movieToDto(createdDoc);
 }
 
 /**
@@ -89,7 +89,7 @@ async function updateMovieById(
     throw new NotFoundError("Movie not found", { movieId: id });
   }
 
-  return toMovieDto(updatedDoc);
+  return movieToDto(updatedDoc);
 }
 
 /**
@@ -120,7 +120,7 @@ async function patchMovieById(
     throw new NotFoundError("Movie not found", { movieId: id });
   }
 
-  return toMovieDto(updatedDoc);
+  return movieToDto(updatedDoc);
 }
 
 /**

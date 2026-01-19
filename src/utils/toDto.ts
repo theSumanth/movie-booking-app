@@ -2,6 +2,7 @@
 import mongoose from "mongoose";
 import type { MovieDto } from "../types/movie.type.js";
 import type { TheatreDto } from "../types/theatre.type.js";
+import { logger } from "../config/logger.js";
 
 /**
  * Converts a Mongoose document or plain object into a MovieDto.
@@ -12,7 +13,7 @@ import type { TheatreDto } from "../types/theatre.type.js";
  * @param doc - Mongoose document or plain object representing a movie
  * @returns MovieDto suitable for API responses
  */
-export function toMovieDto(doc: any): MovieDto {
+export function movieToDto(doc: any): MovieDto {
   const obj = doc.toObject ? doc.toObject() : doc;
 
   return {
@@ -25,6 +26,8 @@ export function toMovieDto(doc: any): MovieDto {
     releaseDate: obj.releaseDate?.toISOString?.() ?? obj.releaseDate,
     trailerUrl: obj.trailerUrl,
     releaseStatus: obj.releaseStatus,
+    createdAt: obj.createdAt,
+    updatedAt: obj.updatedAt,
   };
 }
 
@@ -34,8 +37,10 @@ export function toMovieDto(doc: any): MovieDto {
  * @param doc - Mongoose document or plain object representing a theatre
  * @returns TheatreDto suitable for API responses
  */
-export function toTheatreDto(doc: any): TheatreDto {
+export function theatreToDto(doc: any): TheatreDto {
   const obj = doc.toObject ? doc.toObject() : doc;
+
+  logger.info(obj, "objj");
 
   return {
     _id: String(obj._id),
@@ -47,9 +52,11 @@ export function toTheatreDto(doc: any): TheatreDto {
     movies: Array.isArray(obj.movies)
       ? obj.movies.map((m: any) =>
           typeof m === "string" || m instanceof mongoose.Types.ObjectId
-            ? { _id: String(m), name: "" } // or throw / skip if unpopulated
-            : toMovieDto(m),
+            ? { _id: String(m) } // or throw / skip if unpopulated
+            : movieToDto(m),
         )
       : [],
+    createdAt: obj.createdAt,
+    updatedAt: obj.updatedAt,
   };
 }

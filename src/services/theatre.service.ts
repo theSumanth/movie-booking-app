@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+
 import Theatre from "../models/theatre.model.js";
 import { NotFoundError } from "../errors/app-error.js";
 import { assertValidObjectId } from "../utils/assert-object-id.js";
@@ -9,9 +11,8 @@ import type {
 } from "../schemas/theatre.schema.js";
 import type { TheatreDto } from "../types/theatre.type.js";
 import Movie from "../models/movie.model.js";
-import mongoose from "mongoose";
 import { logger } from "../config/logger.js";
-import { toMovieDto, toTheatreDto } from "../utils/toDto.js";
+import { theatreToDto } from "../utils/toDto.js";
 import type { MovieDto } from "../types/movie.type.js";
 
 /**
@@ -34,7 +35,7 @@ import type { MovieDto } from "../types/movie.type.js";
  */
 async function createTheatre(input: CreateTheatreInput): Promise<TheatreDto> {
   const theatreDoc = await Theatre.create(input);
-  return toTheatreDto(theatreDoc);
+  return theatreToDto(theatreDoc);
 }
 
 /**
@@ -74,7 +75,9 @@ async function getTheatreById(id: string): Promise<TheatreDto> {
     throw new NotFoundError("Theatre not found", { theatreId: id });
   }
 
-  return toTheatreDto(theatreDoc);
+  logger.info(theatreDoc, "theatre doc");
+
+  return theatreToDto(theatreDoc);
 }
 
 /**
@@ -113,10 +116,11 @@ async function fetchAllTheatres(
   const theatreDocs = await Theatre.find(query)
     .skip((page - 1) * limit)
     .limit(limit)
+    .populate("movies")
     .lean()
     .exec();
 
-  return theatreDocs.map(toTheatreDto);
+  return theatreDocs.map(theatreToDto);
 }
 
 /**
@@ -144,7 +148,7 @@ async function updateTheatreById(
     throw new NotFoundError("Theatre not found", { theatreId: id });
   }
 
-  return toTheatreDto(theatreDoc);
+  return theatreToDto(theatreDoc);
 }
 
 /**
@@ -172,7 +176,7 @@ async function patchTheatreById(
     throw new NotFoundError("Theatre not found", { theatreId: id });
   }
 
-  return toTheatreDto(theatreDoc);
+  return theatreToDto(theatreDoc);
 }
 
 /**
@@ -237,7 +241,7 @@ async function upsertTheatreMoviesById(
 
   logger.info(updatedTheatre, "updated theatreDoc");
 
-  return toTheatreDto(updatedTheatre);
+  return theatreToDto(updatedTheatre);
 }
 
 /**
@@ -259,7 +263,7 @@ async function getMoviesFromATheatre(theatreId: string): Promise<MovieDto[]> {
     throw new NotFoundError("Theatre / Movies not found.", { theatreId });
 
   return Array.isArray(theatreDoc.movies)
-    ? theatreDoc.movies.map(toMovieDto)
+    ? theatreDoc.movies.map(theatreToDto)
     : [];
 }
 

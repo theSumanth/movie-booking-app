@@ -8,4 +8,6 @@ export interface MovieDto {
   releaseDate?: string; // ISO
   trailerUrl?: string;
   releaseStatus?: string;
+  createdAt: string;
+  updatedAt: string;
 }

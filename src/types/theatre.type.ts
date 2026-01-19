@@ -8,4 +8,6 @@ export interface TheatreDto {
   city: string;
   address?: string;
   movies: MovieDto[];
+  createdAt: string;
+  updatedAt: string;
 }
